@@ -212,6 +212,9 @@ svg.mind .model rect.box{stroke:rgba(255,209,194,.5)}
 .deckempty b{font-weight:500}
 .deckform{grid-template-columns:minmax(0,1fr) auto}
 .armedbtn{background:var(--deep);color:#1a0f0b;box-shadow:none}
+.grid3.fees.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){.grid3.fees.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid3.fees.three{grid-template-columns:minmax(0,1fr)}}
 .fh{margin:14px 0 0;font-size:16px;font-weight:500;color:var(--cream)}
 .fstepn{align-self:flex-start;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .ftable{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
@@ -677,11 +680,11 @@ body.editing .edonly.iconbtn{display:inline-grid!important}
    ============================================================ */
 var MODELS={
   A:{name:"Platform partner",icon:"layers",status:"built"},
-  B:{name:"Premium Spot",icon:"tv",status:"draft"},
-  C:{name:"Swap Partner",icon:"film",status:"draft"},
+  B:{name:"CPM funnel",icon:"tv",status:"draft"},
+  C:{name:"Show sponsorship",icon:"film",status:"draft"},
   D:{name:"Agency partner",icon:"users",status:"built"}
 };
-var F_DEFAULTS={inv:"vod",cpm:400,flam:50,imps:20,swOn:true,sr:8,sfee:1,fsS:40,ckOn:true,cr:1,cpc:5,fsC:40,bigOn:false,spons:50,moments:20,build:50};
+var F_DEFAULTS={cpm:400,flam:50,imps:20,swOn:true,sr:8,sfee:1,fsS:40,ckOn:true,cr:1,cpc:5,fsC:40,bigOn:false,spons:50,moments:20,build:50};
 var F_INV={reg:{t:"Regional",r:"₹180 to ₹650",d:300},vod:{t:"Shows and movies",r:"₹180 to ₹1,250",d:400},ctv:{t:"Connected TV",r:"₹800 to ₹3,000+",d:1200},sport:{t:"Live sport",r:"₹1,400 to ₹11,200+",d:2500}};
 var F_FORMATS=[
   {f:"Pre-roll video",w:"Before the stream starts, on mobile and TV. 6 to 20 seconds, can't be skipped",s:"CPM",x:"Swap before the show starts",ok:1},
@@ -733,7 +736,7 @@ var PARTNERS=[
   today:[{i:"play",t:"Pre-roll and mid-roll video, sold on CPM"},{i:"pause",t:"Pause ads and CTV billboards on TV"},{i:"coins",t:"Self-serve for small brands, prepaid"},{i:"cart",t:"StreamToCart Ads with Instamart, Oct 2026"},{i:"target",t:"Commerce-signal ads, Apr 2026"},{i:"bag",t:"Shop The Look on Splitsvilla 16"}],
   why:[{i:"swap",t:"Shop The Look, live",d:"Swap the outfit on screen, then buy"},{i:"cart",t:"Layer for StreamToCart",d:"Variants before add-to-cart"},{i:"layers",t:"One format, every surface",d:"Breaks, pause, micro-dramas"}],
   fits:[{i:"play",t:"Pre-roll",d:"Swap before the show starts"},{i:"tv",t:"Mid-roll",d:"Swap inside the ad break"},{i:"pause",t:"Pause ad",d:"Paused frame becomes a swap"},{i:"home",t:"Masthead",d:"Swappable home-screen banner"},{i:"film",t:"In-show swap",d:"Sponsor moments: outfit, jewellery, makeup"},{i:"clapper",t:"Tadka episodes",d:"In-story product swaps"}],
-  calc:"F", modelC:true, demos:[{label:"JioHotstar",url:"https://flicks-jiohotstar-demo-aifr.vercel.app"}],
+  calc:"F", f:{big:true,act:"Buy or Order",est:true,def:"vod",inv:[{k:"reg",t:"Regional",r:"₹180 to ₹650",d:300},{k:"vod",t:"Shows and movies",r:"₹180 to ₹1,250",d:400},{k:"ctv",t:"Connected TV",r:"₹800 to ₹3,000+",d:1200},{k:"sport",t:"Live sport",r:"₹1,400 to ₹11,200+",d:2500}]}, modelC:true, demos:[{label:"JioHotstar",url:"https://flicks-jiohotstar-demo-aifr.vercel.app"}],
   next:["Lead with the in-show swap demo","Position as a layer on StreamToCart"],
   risks:["Builds formats in-house; show what their stack can't do"],
   sources:[{t:"Splitsvilla X6 sponsor tiers (MediaInfoline)",u:"https://www.mediainfoline.com/ott/mtv-splitsvilla-x6-returns-on-jiohotstar-with-latest-sponsor-line-up"},{t:"Sponsorship tier pricing (exchange4media)",u:"https://www.exchange4media.com/tags/sponsors.html"},{t:"OTT ad rate card (Central Bureau of Communication)",u:"https://cbcindia.gov.in/cbc/public/uploads/website_advisory/NotificationofthefinalpanelofempanelledOver-the-TopOTTPlatformsafteracceptanceofL-1RateCard-reg-1654-advisoryFile.pdf"},{t:"StreamToCart Ads (exchange4media)",u:"https://www.exchange4media.com/industry-briefing-news/jiohotstar-launches-streamtocart-ads-transforming-video-breaks-into-digital-storefronts-159543.html"},{t:"Commerce-signal ads (JioStar)",u:"https://www.jiostar.com/news/jiohotstar-launches-industry-first-commerce-signal-led-advertising-to-power-intent-driven-engagement-at-scale/"},{t:"NEWME Shop The Look (MediaNews4U)",u:"https://www.medianews4u.com/?p=2488688"},{t:"JioStar CTV formats",u:"https://ads.jiostar.com/"},{t:"Pre-roll, mid-roll and fence ad specs (JioHotstar Ads)",u:"https://ads.hotstar.com/ad-formats"},{t:"Self-serve FAQ (JioHotstar Ads)",u:"https://ads.hotstar.com/frequently-asked-questions/"},{t:"CPM ranges by inventory, agency estimate (J9 Business)",u:"https://www.j9e.in/blog/jio-hotstar-ads-cost-2026"},{t:"Masthead, roadblock and CPC banners, reseller listing (The Media Ant)",u:"https://www.themediaant.com/digital/jiohotstar-advertising"}]
@@ -744,7 +747,7 @@ var PARTNERS=[
   today:[{i:"pause",t:"Pause ads at 2.5x to 7x usual rates"},{i:"users",t:"KBC Play Along; ad revenue up 80%"},{i:"layers",t:"15+ formats via Google Ad Manager"},{i:"user",t:"New ad sales head, ex-JioHotstar"}],
   why:[{i:"coins",t:"Prices attention already",d:"Flicks fits their premium tier"},{i:"link",t:"Easy to serve",d:"VAST or HTML tag in Ad Manager"},{i:"swap",t:"Play Along swaps",d:"Sponsors let viewers swap"}],
   fits:[{i:"pause",t:"Pause ad",d:"Swap while paused"},{i:"play",t:"Mid-roll",d:"Flicks via VAST"},{i:"users",t:"Play Along slot",d:"Swap tied to the show"},{i:"film",t:"In-show swap",d:"Products inside Shark Tank or KBC"}],
-  calc:"B", demos:[],
+  calc:"F", f:{big:true,act:"Buy or Order",def:"roll",d:{spons:50,moments:20,build:50},inv:[{k:"roll",t:"Pre-roll and mid-roll",d:200},{k:"pause",t:"Pause ad",d:500},{k:"ctv",t:"Connected TV",d:400},{k:"sport",t:"Live sport",d:800}]}, demos:[],
   next:["Open with a pause-ad Flicks demo"], risks:[],
   sources:[{t:"Shark Tank India sponsors on Sony LIV (afaqs)",u:"https://www.afaqs.com/marketing/as-shark-tank-india-turns-five-sony-bets-on-scale-across-tv-ott-and-connected-screens-10922444"},{t:"Pause ad pricing (afaqs)",u:"https://www.afaqs.com/news/ott-streaming/sony-liv-bets-on-pause-ads-sets-rates-25-5-times-higher-than-usual-7663858"},{t:"KBC 18 ad revenue (MediaNews4U)",u:"https://www.medianews4u.com/kbc-season-18-clocks-80-growth-in-sony-liv-ad-revenue-premium-cpms-rise-50/"},{t:"Sony LIV on Google Ad Manager",u:"https://admanager.google.com/home/resources/sonyliv-grows-ad-impressions-5x-with-ad-manager/"},{t:"Ad sales hire (exchange4media)",u:"https://www.exchange4media.com/index.php/tags/jiohotstar.html"}]
 },
@@ -754,7 +757,7 @@ var PARTNERS=[
   today:[{i:"target",t:"ZAP audience platform, Nov 2026"},{i:"play",t:"Free5 ad-supported tier"},{i:"spark",t:"Micro-interactive discovery units"},{i:"clapper",t:"Bullet micro-dramas inside ZEE5"}],
   why:[{i:"spark",t:"Ready-made unit",d:"The interactive unit they're building"},{i:"chart",t:"Feeds ZAP",d:"Swap data for targeting"},{i:"swap",t:"Bullet swaps",d:"Products swappable in-story"}],
   fits:[{i:"spark",t:"Discovery unit",d:"Flicks on Free5"},{i:"pause",t:"Pause ad",d:"Swap while paused"},{i:"clapper",t:"Bullet episodes",d:"In-story swaps"}],
-  calc:"B", modelC:true, demos:[],
+  calc:"F", f:{big:true,act:"Buy or Order",def:"roll",d:{spons:25,moments:30,build:25},inv:[{k:"roll",t:"Pre-roll and mid-roll",d:150},{k:"unit",t:"Micro-interactive unit",d:200},{k:"ctv",t:"Connected TV",d:300},{k:"bullet",t:"Bullet micro-drama",d:120}]}, modelC:true, demos:[],
   next:["Pitch as their micro-interactive unit, ready now"], risks:[],
   sources:[{t:"ZEE5 Audience Platform (Analytics Insight)",u:"https://www.analyticsinsight.net/news/zee5-launches-audience-platform-to-strengthen-ad-targeting"},{t:"Commerce ad units (Campaign India)",u:"https://www.campaignindia.in/article/why-zee5s-language-first-bet-may-be-its-best-yet/503463"},{t:"Bullet inside ZEE5 (exchange4media)",u:"https://www.exchange4media.com/digital-news/ott-short-video-platforms-power-indias-microdrama-growth-151826.html"}]
 },
@@ -764,7 +767,7 @@ var PARTNERS=[
   today:[{i:"film",t:"Originals, films, music, podcasts"},{i:"coins",t:"Free with ads, plus Gold tiers"},{i:"layers",t:"Pre-roll, banners, interstitials, audio ads"}],
   why:[{i:"rocket",t:"Fast first pilot",d:"Quick yes, first OTT case study"},{i:"coins",t:"Higher price per ad",d:"Interactive above standard rates"}],
   fits:[{i:"play",t:"Pre-roll",d:"Flicks via VAST"},{i:"phone",t:"Interstitial",d:"Full-screen Flicks"},{i:"music",t:"Music videos",d:"Swap the look in the video"},{i:"film",t:"Originals",d:"Swap moments inside shows"}],
-  calc:"B", demos:[{label:"Blank Cheque S1E03",url:"https://flamdesign.github.io/FlicksLibrary/preview/blank-cheque-s1e03-bd4186/"}],
+  calc:"F", f:{big:true,act:"Buy or Order",def:"roll",d:{spons:10,moments:5,build:50},inv:[{k:"roll",t:"Pre-roll video",d:100},{k:"inter",t:"Interstitial",d:80},{k:"banner",t:"Banner",d:60},{k:"audio",t:"Audio ad",d:80}]}, demos:[{label:"Blank Cheque S1E03",url:"https://flamdesign.github.io/FlicksLibrary/preview/blank-cheque-s1e03-bd4186/"}],
   next:["First OTT pilot, before the big three"], risks:[],
   sources:[{t:"Hungama OTT originals (MediaNews4U)",u:"https://www.medianews4u.com/hungama-otts-hasratein-returns-with-stories-of-courage-desire-and-selfhood/"},{t:"Hungama OTT rebrand (Best Media Info)",u:"https://bestmediainfo.com/mediainfo/mediainfo-digital/hungama-app-rebrands-as-hungama-ott-8696000"},{t:"Hungama tiers (Subger)",u:"https://subger.com/en/service/hungama-play"},{t:"Ad formats (SmartAds, agency page)",u:"https://smartads.in/services/digital/hungama-digital-advertising"}]
 },
@@ -774,7 +777,7 @@ var PARTNERS=[
   today:[{i:"lock",t:"Kuku TV: subscription, no ads"},{i:"play",t:"Free Drama app runs ads"},{i:"clapper",t:"Brands join drama storylines"},{i:"chart",t:"Profitable FY26, IPO filed"}],
   why:[{i:"spark",t:"Premium slot",d:"In the Free Drama app"},{i:"swap",t:"Swappable brand moments",d:"Inside the story"}],
   fits:[{i:"gift",t:"Free app ad slots",d:"Rewarded or interstitial"},{i:"film",t:"In-story integration",d:"Products swappable in scene"}],
-  calc:"B", modelC:true, demos:[],
+  calc:"F", f:{big:true,act:"Buy or Order",def:"feed",d:{spons:15,moments:15,build:25},inv:[{k:"feed",t:"Free Drama app: in-feed ad",d:120},{k:"between",t:"Free Drama app: between episodes",d:100}]}, modelC:true, demos:[],
   next:["Confirm which Kuku apps sell ads"], risks:["Main Kuku TV app has no ads"],
   sources:[{t:"Kuku TV launch (afaqs)",u:"https://www.afaqs.com/news/ott-streaming/kuku-fm-launches-vertical-microdrama-ott-platform-kuku-tv-8718086"},{t:"Free Drama app, Meta playbook (MediaNews4U)",u:"https://www.medianews4u.com/kuku-tv-sees-1-6x-hhgher-roas-29-lower-cost-per-subscription-with-metas-advantage-report/"},{t:"Brands in micro-dramas (exchange4media)",u:"https://www.exchange4media.com/digital-news/as-microdramas-take-off-brands-move-from-placement-to-participation-157687.html"},{t:"Kuku FY26 (Inc42)",u:"https://inc42.com/buzz/ipo-bound-kuku-technologies-turns-profitable-in-fy26-revenue-surges-6x-to-%E2%82%B91484-cr/"}]
 },
@@ -784,7 +787,7 @@ var PARTNERS=[
   today:[{i:"x",t:"Closed Pocket TV video app, Jun 2026"},{i:"layers",t:"Ads via InMobi and other networks"},{i:"play",t:"In-stream and out-stream video ads"}],
   why:[{i:"eye",t:"More from screen time",d:"Earns more than plain video"},{i:"gift",t:"Swap to unlock",d:"Natural rewarded action"}],
   fits:[{i:"gift",t:"Rewarded video",d:"Swap to unlock an episode"},{i:"banner",t:"Video banner",d:"Out-stream Flicks"},{i:"phone",t:"Interstitial",d:"Between episodes"}],
-  calc:"B", demos:[],
+  calc:"F", f:{big:false,act:"Buy or Order",def:"in",inv:[{k:"in",t:"In-stream video",d:120},{k:"out",t:"Out-stream video",d:80}]}, demos:[],
   next:["Check entry via InMobi or Ad Manager"], risks:["May need to win their ad auction"],
   sources:[{t:"Pocket FM with InMobi",u:"https://advertising.inmobi.com/case-study/pocket-fm-x-inmobi-advertising-scale-app-monetization-with-high-impact-ad-experiences"},{t:"In-stream and out-stream ads (Pocket FM)",u:"https://xtra.pocketfm.com/out-of-pocket/in-stream-ads-vs-out-stream-ads-understanding-the-difference-in-video"},{t:"Pocket TV shut (Indian Television)",u:"https://indiantelevision.com/?p=228358"}]
 },
@@ -794,7 +797,7 @@ var PARTNERS=[
   today:[{i:"lock",t:"DashReels: paid, 20M+ installs"},{i:"play",t:"ShortFree: free, 5.7M+ installs"},{i:"spark",t:"Frameo.AI makes AI dramas"}],
   why:[{i:"coins",t:"Ad slots in ShortFree",d:"Premium format in free app"},{i:"swap",t:"Swappable from production",d:"AI makes variants at source"}],
   fits:[{i:"gift",t:"ShortFree slots",d:"Between episodes"},{i:"spark",t:"AI product moments",d:"Variants made in production"}],
-  calc:"B", modelC:true, demos:[],
+  calc:"F", f:{big:true,act:"Buy or Order",def:"feed",d:{spons:10,moments:10,build:25},inv:[{k:"feed",t:"ShortFree: in-feed ad",d:100},{k:"between",t:"ShortFree: between episodes",d:120}]}, modelC:true, demos:[],
   next:["Joint offer: Frameo.AI plus Flicks"], risks:["DashReels is paid; ads only in ShortFree"],
   sources:[{t:"DashReels (afaqs)",u:"https://www.afaqs.com/news/mktg/dashverse-partners-with-vigloo-to-bring-korean-microdrama-to-india-10651199"},{t:"ShortFree (AppGoblin)",u:"https://appgoblin.info/apps/com.dashtoon.video.shortfree"},{t:"Frameo.AI (afaqs)",u:"https://www.afaqs.com/news/media/dashverse-creates-indias-first-completely-ai-generated-microdrama-10065088"}]
 },
@@ -803,23 +806,23 @@ var PARTNERS=[
   lede:"Premium quick commerce in Bengaluru and Hyderabad. Its Finds reels already sell products from video.",
   today:[{i:"film",t:"Finds: recipe and product reels mid-app"},{i:"cart",t:"Shoppable cards under each reel add to cart"},{i:"box",t:"About 4,000 curated products"},{i:"spark",t:"Beauty and personal care launched Nov 2026"},{i:"chart",t:"$55M Series B, Jun 2026"},{i:"alert",t:"2024: no plans for ads"}],
   why:[{i:"film",t:"Finds is already the stage",d:"Reels plus shoppable cards. Flicks makes the reel itself switch to the shopper's pick"},{i:"bag",t:"Branded Finds",d:"A brand sponsors a recipe or routine reel. Shoppers swap the variant and add it to cart"},{i:"spark",t:"Fits the curation",d:"Branded content that looks like Finds, not banner clutter"}],
-  fits:[{i:"film",t:"Finds reels",d:"Swap the brand, flavour or pack in a recipe. The card below follows"},{i:"bag",t:"Beauty routines",d:"Show a shade or regime on different skin types"},{i:"box",t:"Product page",d:"Variant swaps for D2C brands"},{i:"home",t:"Home showcase",d:"One curated brand moment"},{i:"cart",t:"Add to cart",d:"Add the chosen variant in one tap, billed as a CPA"}],
-  calc:"B", demos:[],
-  next:["Pitch branded Finds: Flicks reels sold per 1,000 plus a CPA","Build a recipe Flicks demo with 2 or 3 swappable ingredient brands","Ask how many Finds views and card taps they see"], risks:["Said in 2024 they don't want ads, so pitch branded Finds as content, not ad slots","Finds is curated, so brands must meet FirstClub's quality bar"],
+  fits:[{i:"film",t:"Finds reels",d:"Swap the brand, flavour or pack in a recipe. The card below follows"},{i:"bag",t:"Beauty routines",d:"Show a shade or regime on different skin types"},{i:"box",t:"Product page",d:"Variant swaps for D2C brands"},{i:"home",t:"Home showcase",d:"One curated brand moment"},{i:"cart",t:"Add to cart",d:"Add the chosen variant in one tap, billed per click (CPC)"}],
+  calc:"F", f:{big:false,act:"Add to cart",def:"finds",inv:[{k:"finds",t:"Finds reel",d:150},{k:"pdp",t:"Product page",d:180},{k:"home",t:"Home showcase",d:200}]}, demos:[],
+  next:["Pitch branded Finds: Flicks reels sold on CPM, plus a fee per swap and per click","Build a recipe Flicks demo with 2 or 3 swappable ingredient brands","Ask how many Finds views and card taps they see"], risks:["Said in 2024 they don't want ads, so pitch branded Finds as content, not ad slots","Finds is curated, so brands must meet FirstClub's quality bar"],
   sources:[{t:"Series B (YourStory)",u:"https://www.yourstory.com/2026/06/firstclub-raises-55-million-series-b-co-led-by-peak-xv-partners-sofina"},{t:"Stores and range (RuntimeWire)",u:"https://runtimewire.com/article/firstclub-series-b-255-million-valuation"},{t:"No ads, 2024 (YourStory)",u:"https://yourstory.com/2024/12/former-flipkart-exec-ayyappans-venture-accel-firstclub"},{t:"Beauty launch, Nov 2026 (ThePrint)",u:"https://theprint.in/ani-press-releases/firstclub-reimagines-beauty-the-way-it-reimagined-grocery-bans-100-ingredients-in-new-beauty-personal-care-category/3092125/"},{t:"Finds reels and shoppable cards: seen in the FirstClub app by the Flam team, Nov 2026"}]
 },
 {
   id:"nykaa", deal:{stage:0,note:""}, name:"Nykaa", mono:"N", logo:"assets/logos/nykaa.png", logoFit:"cover", group:"Beauty and fashion", status:"explore", models:["B"], bDef:{cpm:200,fcpm:250,on:true,cartOn:true}, cart:true,
-  lede:"India's beauty and fashion shopping app. Brands already pay it for advertising, and every product page ends in Add to bag.",
+  lede:"India's beauty and fashion shopping app. Brands already pay it for advertising, and the Nykaa Fashion prototype shows Flicks in six kinds of ad slot.",
   today:[{i:"bag",t:"About 4,200 beauty and 5,000 fashion brands"},{i:"coins",t:"Earns marketing income from brands that advertise"},{i:"layers",t:"Building Amazon-style ad tools for brands"},{i:"users",t:"170,000+ creators, 2.3 million content pieces a year"},{i:"rocket",t:"Nykaa Now: fast delivery in 13 cities"},{i:"chart",t:"Crossed $1 billion revenue in FY26"}],
   lists:[{i:"layers",t:"Segments",items:["Nykaa, beauty","Nykaa Fashion","Nykaa Now, quick commerce","Nykaa Luxe stores","House of Nykaa, owned brands","Superstore by Nykaa, B2B"]},
          {i:"bag",t:"Brands named in its results",items:["Nike","H&M","Rare Beauty","SK-II","Judydoll","Kay Beauty","Dot & Key","Nykaa Cosmetics"]}],
-  why:[{i:"swap",t:"Beauty is all variants",d:"Shades, finishes and skin tones. Flicks lets the shopper switch them inside the video"},{i:"cart",t:"Bill the add to bag",d:"The Flicks sits on the product page, so an add to bag from it can be charged as a CPA"},{i:"coins",t:"A new ad format to sell",d:"Nykaa is growing what brands pay it for ads. Flicks is one more format on that list"}],
-  fits:[{i:"box",t:"Product page",d:"Shade or model swap in the product video, next to Add to bag"},{i:"bag",t:"Fashion product page",d:"Same outfit on different models or in other colours"},{i:"store",t:"Brand store",d:"A brand's hero video with its range swappable"},{i:"home",t:"Home banner",d:"Launch moment with swappable shades"},{i:"rocket",t:"Nykaa Now",d:"Quick picks with one-tap add"},{i:"cart",t:"Add to bag",d:"Add the chosen variant in one tap, billed as a CPA"}],
-  calc:"B", demos:[],
-  next:["Find who runs brand advertising at Nykaa","Build a product-page demo: one lipstick, several shades and skin tones","Ask which product-page slots brands can already buy"],
+  why:[{i:"swap",t:"Beauty is all variants",d:"Shades, finishes and skin tones. Flicks lets the shopper switch them inside the video"},{i:"cart",t:"Bill the click",d:"The Flicks sits next to Add to bag, so each click on it can be charged as a CPC"},{i:"coins",t:"A new ad format to sell",d:"Nykaa is growing what brands pay it for ads. Flicks is one more format on that list"}],
+  fits:[{i:"home",t:"Display ads",d:"App-open screen, home hero and deal banners, store billboards, mid-feed banners"},{i:"layers",t:"Rails",d:"First slot in a category, Luxe, Shaadi or Bestsellers rail, and creator videos"},{i:"search",t:"Sponsored products",d:"Search, results and listing tiles, and Complete the look on a product page"},{i:"store",t:"Brand pages",d:"Brand Store masthead and top banner"},{i:"box",t:"Product page",d:"The product gallery itself: pick a colour or model, then Add to bag"},{i:"bag",t:"Wishlist",d:"A saved item shown as a Flicks"}],
+  calc:"F", f:{big:false,act:"Add to bag",def:"pdp",inv:[{k:"display",t:"Display ads",d:200},{k:"rail",t:"Rails",d:150},{k:"sp",t:"Sponsored products",d:120},{k:"brand",t:"Brand pages",d:180},{k:"pdp",t:"Product page",d:250},{k:"wish",t:"Wishlist",d:150}]}, demos:[],
+  next:["Find who runs brand advertising at Nykaa","Walk them through the Nykaa Fashion prototype, slot by slot","Ask which of the six slot types brands can already buy, and at what rates","Build the same for the beauty app: one lipstick, several shades"],
   risks:["Its ad products and rates are not public, so every number here is an example","It makes its own content with creators, so show what a swappable video adds","Its owned brands compete with advertisers for the same slots"],
-  sources:[{t:"Marketing income and ad tools for brands (BestMediaInfo)",u:"https://bestmediainfo.com/mediainfo/mediainfo-marketing/nykaas-marketing-spends-rise-24-to-rs-457-crore-fashion-cuts-cac-by-30-12784894"},{t:"Creators and content (BestMediaInfo)",u:"https://bestmediainfo.com/mediainfo/mediainfo-marketing/nykaas-adex-surges-26-to-rs-412-crore-in-q1-fy27-12230266"},{t:"Brand counts and Nykaa Now (Screener)",u:"https://screener.in/company/NYKAA/"},{t:"Nykaa Now cities, new brands, Nike (exchange4media)",u:"https://www.exchange4media.com/marketing-news/nykaa-q1-fy27-revenue-rises-29-156989.html"},{t:"$1 billion revenue, H&M, owned brands (YourStory)",u:"https://yourstory.com/2026/05/nykaa-crosses-usd-1b-annualised-revenue-mark-profitability-surges"},{t:"Owned brand sizes (Multibagg)",u:"https://www.multibagg.ai/market-pulse/articles/nykaa-fy26-margins-94581"}]
+  sources:[{t:"Marketing income and ad tools for brands (BestMediaInfo)",u:"https://bestmediainfo.com/mediainfo/mediainfo-marketing/nykaas-marketing-spends-rise-24-to-rs-457-crore-fashion-cuts-cac-by-30-12784894"},{t:"Creators and content (BestMediaInfo)",u:"https://bestmediainfo.com/mediainfo/mediainfo-marketing/nykaas-adex-surges-26-to-rs-412-crore-in-q1-fy27-12230266"},{t:"Brand counts and Nykaa Now (Screener)",u:"https://screener.in/company/NYKAA/"},{t:"Nykaa Now cities, new brands, Nike (exchange4media)",u:"https://www.exchange4media.com/marketing-news/nykaa-q1-fy27-revenue-rises-29-156989.html"},{t:"$1 billion revenue, H&M, owned brands (YourStory)",u:"https://yourstory.com/2026/05/nykaa-crosses-usd-1b-annualised-revenue-mark-profitability-surges"},{t:"The six placements: Flam's Nykaa Fashion prototype, in Demos on this page"},{t:"Owned brand sizes (Multibagg)",u:"https://www.multibagg.ai/market-pulse/articles/nykaa-fy26-margins-94581"}]
 },
 {
   id:"wpp", kind:"agency", deal:{stage:0,note:""}, name:"WPP Media", mono:"W", logo:"assets/logos/wpp-media.png", logoFit:"cover", group:"Media agency network", status:"built", models:["D"],
@@ -1175,26 +1178,23 @@ var COMPETITORS={
   function flowB(){return '<div class="mflow">'+fnode("tag","Brand","pays","t")+wire("–","per 1,000","w1")+fnode("tv","Publisher","–","c",true,"w2")+wire("–","Flam fee + swap share","w3")+fnode("flam","Flam","earns","")+'</div>'}
   function flowA(){return '<div class="mflow">'+fnode("tag","Brand","pays the slot","t")+wire("Price","set by retailer")+fnode("store","Retailer","keeps media money","c")+wire("₹65","+ normal fee")+fnode("layers","Osmos","keeps ₹15","k",true)+wire("₹50","passed on")+fnode("flam","Flam","fixed fee","")+'</div>'}
   function flowC(){return '<div class="mflow">'+fnode("tag","Brand","pays","t")+wire("–","sponsorship + swaps","cw1")+fnode("tv","Publisher","–","c",true,"cw2")+wire("–","build + views + swap share","cw3")+fnode("flam","Flam","earns","")+'</div>'}
-  function formatsF(){
-    return '<div class="tablewrap"><table class="ftable"><thead><tr><th>JioHotstar format</th><th>Where it shows</th><th>How it is sold</th><th>As a Flicks</th></tr></thead><tbody>'+
-      F_FORMATS.map(function(r){return '<tr class="k'+r.ok+'"><td><b>'+esc(r.f)+'</b></td><td>'+esc(r.w)+'</td><td><span class="mpill">'+esc(r.s)+'</span></td><td><i class="fdot"></i>'+esc(r.x)+'</td></tr>'}).join("")+'</tbody></table></div>';
-  }
-  function metersF(){
+  function metersF(p){
+    var N=esc(p.name), F=p.f||{};
     var m=function(step,icon,title,amt,unit,who,tag){return '<div class="panel lift fee"><span class="fstepn">'+step+'</span><span class="tile c">'+ic(icon)+'</span><h3>'+title+'</h3><div class="feeamt rose num">'+amt+'</div><p class="small">'+unit+'</p><span class="duo">'+who+'<b>'+tag+'</b></span></div>'};
-    return '<div class="grid3 fees">'+
-      m("1 · See","eye","Flam's CPM","₹50","per 1,000 views, on top of JioHotstar's CPM","Every brand","Fixed")+
+    return '<div class="grid3 fees'+(F.big?'':' three')+'">'+
+      m("1 · See","eye","Flam's CPM","₹50","per 1,000 views, on top of "+N+"'s CPM","Every brand","Fixed")+
       m("2 · Explore","swap","Swap fee","₹1","each time a viewer swaps a variant","Optional","Shared")+
-      m("3 · Act","cart","CPC","₹5","each time a viewer clicks Buy or Order","Optional","Shared")+
-      m("Big brands","film","Build fee","₹50k","per swap moment built inside a sponsored show","Sponsors","Fixed")+'</div>';
+      m("3 · Act","cart","CPC","₹5","each time a viewer clicks "+esc(F.act||"Buy"),"Optional","Shared")+
+      (F.big?m("Big brands","film","Build fee","₹"+((F.d&&F.d.build)||50)+"k","per swap moment built inside a sponsored show","Sponsors","Fixed"):'')+'</div>';
   }
   function calcF(p){
-    var N=esc(p.name);
+    var N=esc(p.name), F=p.f||{inv:[]}, act=esc(F.act||"Buy");
     return '<div class="calc" id="calcF"><div class="controls">'+
-      '<div class="group"><h3>'+ic("eye")+'1 · See: CPM</h3><div class="finv" role="group" aria-label="Inventory">'+Object.keys(F_INV).map(function(k){return '<button type="button" data-finv="'+k+'">'+esc(F_INV[k].t)+'</button>'}).join("")+'</div><p class="small" id="f-range"></p>'+
-        ctl("f-cpm",N+"'s CPM, per 1,000 views",100,12000,10,"₹")+ctl("f-flam","Flam's CPM, fixed, per 1,000 views",10,200,5,"₹")+'<p class="fsum num" id="f-sum"></p>'+ctl("f-imps","Views the campaign buys",1,1000,1,"","lakh")+'</div>'+
+      '<div class="group"><h3>'+ic("eye")+'1 · See: CPM</h3><div class="finv" role="group" aria-label="Ad slot">'+F.inv.map(function(v){return '<button type="button" data-finv="'+v.k+'">'+esc(v.t)+'</button>'}).join("")+'</div><p class="small" id="f-range"></p>'+
+        ctl("f-cpm",N+"'s CPM, per 1,000 views",20,12000,10,"₹")+ctl("f-flam","Flam's CPM, fixed, per 1,000 views",10,200,5,"₹")+'<p class="fsum num" id="f-sum"></p>'+ctl("f-imps","Views the campaign buys",1,1000,1,"","lakh")+'</div>'+
       '<div class="group"><label class="switch" for="f-swOn">2 · Explore: swap fee <input id="f-swOn" type="checkbox"></label>'+ctl("f-sr","Viewers who swap a variant",0.5,30,0.5,"","%")+ctl("f-sfee","Brand pays for each swap",0.25,10,0.25,"₹")+ctl("f-fsS","Flam's share of the swap fees",0,100,5,"","%")+'</div>'+
-      '<div class="group"><label class="switch" for="f-ckOn">3 · Act: CPC <input id="f-ckOn" type="checkbox"></label>'+ctl("f-cr","Viewers who click Buy or Order",0.1,10,0.1,"","%")+ctl("f-cpc","Brand pays for each click (CPC)",1,50,0.5,"₹")+ctl("f-fsC","Flam's share of the click fees",0,100,5,"","%")+'</div>'+
-      '<div class="group"><label class="switch" for="f-bigOn">Big brands only: show sponsorship <input id="f-bigOn" type="checkbox"></label>'+ctl("f-spons","Sponsorship fee the brand pays "+N,5,1000,5,"₹","lakh")+ctl("f-moments","Swap moments Flam builds in the show",1,60,1)+ctl("f-build","Flam's build fee for each moment",10,300,5,"₹","k")+'</div>'+
+      '<div class="group"><label class="switch" for="f-ckOn">3 · Act: CPC <input id="f-ckOn" type="checkbox"></label>'+ctl("f-cr","Viewers who click "+act,0.1,10,0.1,"","%")+ctl("f-cpc","Brand pays for each click (CPC)",1,50,0.5,"₹")+ctl("f-fsC","Flam's share of the click fees",0,100,5,"","%")+'</div>'+
+      (F.big?'<div class="group"><label class="switch" for="f-bigOn">Big brands only: show sponsorship <input id="f-bigOn" type="checkbox"></label>'+ctl("f-spons","Sponsorship fee the brand pays "+N,1,1000,1,"₹","lakh")+ctl("f-moments","Swap moments Flam builds in the show",1,60,1)+ctl("f-build","Flam's build fee for each moment",10,300,5,"₹","k")+'</div>':'')+
       '<button class="btn" type="button" id="f-reset">'+ic("reset")+'Reset to examples</button>'+
       '</div><div class="results"><div class="funnel" id="f-funnel"></div><div class="tiles">'+
       '<div class="mtile lead"><span class="who"><i class="dot8 b-pub"></i>'+N+' earns</span><span class="now num rose" id="fm-p"></span><span class="was num" id="fm-p0"></span><span class="tagx num" id="fm-px"></span></div>'+
@@ -1203,11 +1203,13 @@ var COMPETITORS={
       '</div><details class="xp" open><summary>'+ic("book")+'How each number is built<span class="chev">'+ic("chev")+'</span></summary><div class="xpbody"><div class="tablewrap"><table class="rcpt num"><thead><tr><th>Where the money goes</th><th>Per 1,000 views</th><th>Whole campaign</th></tr></thead><tbody id="f-rows"></tbody></table></div><p class="small" id="f-be" style="margin-top:10px"></p></div></details></div></div>';
   }
   function wireF(pid){
-    var P=byId(pid), N=esc(P.name), DEF={}; for(var k0 in F_DEFAULTS) DEF[k0]=F_DEFAULTS[k0];
-    var NUM=["cpm","flam","imps","sr","sfee","fsS","cr","cpc","fsC","spons","moments","build"], SW=["swOn","ckOn","bigOn"], KEY="flicks-playbook-f2-"+pid, dv={}; for(var k in DEF) dv[k]=DEF[k];
+    var P=byId(pid), N=esc(P.name), F=P.f, BIG=!!F.big, act=F.act||"Buy", DEF={}; for(var k0 in F_DEFAULTS) DEF[k0]=F_DEFAULTS[k0];
+    var byKey=function(k){return F.inv.filter(function(v){return v.k===k})[0]};
+    DEF.inv=F.def||F.inv[0].k; DEF.cpm=byKey(DEF.inv).d; if(F.d) for(var k1 in F.d) DEF[k1]=F.d[k1];
+    var NUM=["cpm","flam","imps","sr","sfee","fsS","cr","cpc","fsC"].concat(BIG?["spons","moments","build"]:[]), SW=["swOn","ckOn"].concat(BIG?["bigOn"]:[]), KEY="flicks-playbook-f3-"+pid, dv={}; for(var k in DEF) dv[k]=DEF[k];
     try{var saved=JSON.parse(localStorage.getItem(KEY)||"null"); if(saved) for(var s2 in saved) dv[s2]=saved[s2];}catch(e){}
     NUM.forEach(function(id){$("f-"+id).value=dv[id]}); SW.forEach(function(id){$("f-"+id).checked=!!dv[id]});
-    var inv=F_INV[dv.inv]?dv.inv:"vod";
+    var inv=byKey(dv.inv)?dv.inv:DEF.inv;
     var V=function(id){return FlamFields.val("f-"+id)};
     var money=function(v){var a=Math.abs(v),sg=v<0?"−":"";
       if(a>=1e7) return sg+"₹"+(Math.round(a/1e5)/100).toLocaleString("en-IN")+" crore";
@@ -1216,35 +1218,35 @@ var COMPETITORS={
     var n1=function(v){return (Math.round(v*10)/10).toLocaleString("en-IN")};
     var set=function(id,t){var el=$(id); if(el) el.textContent=t};
     function calc(){
-      var cpm=V("cpm"), flam=V("flam"), k=V("imps")*100, swOn=$("f-swOn").checked, ckOn=$("f-ckOn").checked, big=$("f-bigOn").checked;
+      var cpm=V("cpm"), flam=V("flam"), k=V("imps")*100, swOn=$("f-swOn").checked, ckOn=$("f-ckOn").checked, big=BIG&&$("f-bigOn").checked;
       var swaps=swOn?V("sr")*10:0, sw=swaps*V("sfee"), clicks=ckOn?V("cr")*10:0, ck=clicks*V("cpc"), fsS=Math.min(V("fsS"),100)/100, fsC=Math.min(V("fsC"),100)/100;
       var spons=big?V("spons")*1e5:0, build=big?V("moments")*V("build")*1e3:0;
-      [["sr","sfee","fsS"],["cr","cpc","fsC"],["spons","moments","build"]].forEach(function(g,i){var on=[swOn,ckOn,big][i]; g.forEach(function(id){$("f-"+id).disabled=!on; $("n-f-"+id).disabled=!on})});
+      [["sr","sfee","fsS"],["cr","cpc","fsC"]].concat(BIG?[["spons","moments","build"]]:[]).forEach(function(g,i){var on=[swOn,ckOn,big][i]; g.forEach(function(id){$("f-"+id).disabled=!on; $("n-f-"+id).disabled=!on})});
       var b1=cpm+flam+sw+ck, f1=flam+fsS*sw+fsC*ck, p1=cpm+(1-fsS)*sw+(1-fsC)*ck;
-      var B=b1*k+spons, F=f1*k+build, PJ=p1*k+spons-build, P0=cpm*k;
+      var B=b1*k+spons, Fm=f1*k+build, PJ=p1*k+spons-build, P0=cpm*k;
       document.querySelectorAll("[data-finv]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.finv===inv))});
-      set("f-range","Usual CPM: "+F_INV[inv].r+" (estimate)");
+      var cur=byKey(inv); set("f-range",cur.r?"Usual CPM: "+cur.r+" (estimate)":"Example CPM. "+P.name+"'s rates aren't public.");
       set("f-sum","Brand's CPM = "+money(cpm)+" + "+money(flam)+" = "+money(cpm+flam));
       $("f-funnel").innerHTML='<div class="fst a"><b class="num">1,000</b><span>people see the Flicks</span><em class="num">brand pays '+money(cpm+flam)+' CPM</em></div>'+
         '<div class="fst b'+(swOn?'':' off')+'"><b class="num">'+n1(swaps)+'</b><span>of them swap a variant</span><em class="num">'+(swOn?'brand pays '+money(sw)+' in swap fees':'swap fee is off')+'</em></div>'+
-        '<div class="fst c'+(ckOn?'':' off')+'"><b class="num">'+n1(clicks)+'</b><span>of them click Buy</span><em class="num">'+(ckOn?'brand pays '+money(ck)+' in click fees':'CPC is off')+'</em></div>';
+        '<div class="fst c'+(ckOn?'':' off')+'"><b class="num">'+n1(clicks)+'</b><span>of them click '+esc(act)+'</span><em class="num">'+(ckOn?'brand pays '+money(ck)+' in click fees':'CPC is off')+'</em></div>';
       var row=function(l,a,b,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+l+'</td><td>'+(a==null?'':money(a))+'</td><td>'+money(b)+'</td></tr>'}, grp=function(c,t){return '<tr class="grp"><td colspan="3"><i class="dot8 '+c+'"></i>'+t+'</td></tr>'};
       var pS=Math.round(fsS*100), pC=Math.round(fsC*100);
       var h=grp("b-brand","Brand pays")+row(N+"'s CPM",cpm,cpm*k)+row("Flam's CPM, fixed",flam,flam*k)+
         (swOn?row("Swap fees: "+n1(swaps)+" swaps × "+money(V("sfee")),sw,sw*k):"")+(ckOn?row("Click fees (CPC): "+n1(clicks)+" clicks × "+money(V("cpc")),ck,ck*k):"")+(big?row("Show sponsorship",null,spons):"")+row("Total",b1,B,"tot")+
         grp("b-pub",N+" keeps")+row("Its own CPM, in full",cpm,cpm*k)+
         (swOn?row((100-pS)+"% of the swap fees",(1-fsS)*sw,(1-fsS)*sw*k):"")+(ckOn?row((100-pC)+"% of the click fees",(1-fsC)*ck,(1-fsC)*ck*k):"")+(big?row("Sponsorship, minus Flam's build fees",null,spons-build):"")+row("Total",p1,PJ,"tot")+
-        grp("b-flam","Flam earns")+row("Its fixed CPM, in full",flam,flam*k)+(swOn?row(pS+"% of the swap fees",fsS*sw,fsS*sw*k):"")+(ckOn?row(pC+"% of the click fees",fsC*ck,fsC*ck*k):"")+(big?row("Build fees: "+V("moments")+" moments × "+money(V("build")*1e3),null,build):"")+row("Total",f1,F,"tot");
+        grp("b-flam","Flam earns")+row("Its fixed CPM, in full",flam,flam*k)+(swOn?row(pS+"% of the swap fees",fsS*sw,fsS*sw*k):"")+(ckOn?row(pC+"% of the click fees",fsC*ck,fsC*ck*k):"")+(big?row("Build fees: "+V("moments")+" moments × "+money(V("build")*1e3),null,build):"")+row("Total",f1,Fm,"tot");
       $("f-rows").innerHTML=h;
       set("fm-p",money(PJ)); set("fm-p0",money(P0)+" without Flicks"); set("fm-px",(PJ-P0>=0?"+":"")+money(PJ-P0)+" extra"); $("fm-px").className="tagx num "+(PJ-P0>=0?"good":"bad");
-      set("fm-f",money(F)); set("fm-f0",money(flam*k)+" is fixed CPM");
+      set("fm-f",money(Fm)); set("fm-f0",money(flam*k)+" is fixed CPM");
       set("fm-b",money(B)); set("fm-b0",ckOn&&clicks>0?money(B/(clicks*k))+" per click":money(b1)+" per 1,000 views");
       set("f-be",swOn||ckOn||big?"":"With swap fee and CPC both off, "+P.name+" earns the same as a normal ad.");
       var o={inv:inv}; NUM.forEach(function(id){o[id]=V(id)}); SW.forEach(function(id){o[id]=$("f-"+id).checked}); try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
     }
     FlamFields.make($("calcF"),calc);
     SW.forEach(function(id){$("f-"+id).addEventListener("input",calc)});
-    document.querySelectorAll("[data-finv]").forEach(function(b){b.addEventListener("click",function(){inv=b.dataset.finv; FlamFields.setVal("f-cpm",F_INV[inv].d); calc();})});
+    document.querySelectorAll("[data-finv]").forEach(function(b){b.addEventListener("click",function(){inv=b.dataset.finv; FlamFields.setVal("f-cpm",byKey(inv).d); calc();})});
     $("f-reset").addEventListener("click",function(){inv=DEF.inv; NUM.forEach(function(id){FlamFields.setVal("f-"+id,DEF[id])}); SW.forEach(function(id){$("f-"+id).checked=!!DEF[id]}); calc(); toast("Back to example numbers");});
     calc();
   }
@@ -1417,7 +1419,7 @@ var COMPETITORS={
     } else if(p.calc==="F"){
       h+=card(S(),["Pricing","One funnel: see, explore, act"],
         '<div class="note">'+ic("coins")+'<span>Every brand pays a CPM, which is not shared. Swap fees and click fees are optional and shared. Numbers are examples.</span></div>'+
-        metersF()+'<h3 class="fh">Try the numbers</h3>'+calcF(p));
+        metersF(p)+'<h3 class="fh">Try the numbers</h3>'+calcF(p));
     } else if(p.calc==="D"){
       h+=card(S(),["Pricing","Agency partner · brand budgets"],'<div class="note">'+ic("users")+'<span><b>Agency partner:</b> the agency sells Flicks to its brands at a price per 1,000, keeps its share, and passes the rest to Flam. Flam runs the campaign on partner platforms and keeps what is left after its run cost. The agency commits a spend each quarter; a shortfall is carried forward or paid. Numbers are examples; type or drag any value.</span></div>'+flowD()+calcD());
     } else {
