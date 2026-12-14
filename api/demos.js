@@ -21,7 +21,7 @@
 // POST /api/demos  {partner, op:"deck", url}   an empty url removes the deck
 //
 // Case studies. GET also returns { cases: [{id,title,kind,url,name,size}] }.
-// POST /api/demos  {op:"case-add", title, kind:"link", url}
+// POST /api/demos  {op:"case-add", title, kind:"link", url, partner}   partner is optional: the partner the case study is about
 // PDFs up to 20 MB go up in pieces (a Vercel function call carries at most 4.5 MB):
 // POST /api/demos  {op:"pdf-start", title, name, size, parts}   -> {id}
 // POST /api/demos  {op:"pdf-part", id, n, data}                  data = base64 of one piece
@@ -126,6 +126,7 @@ module.exports = async (req, res) => {
       if (body.kind === "link") {
         if (!isUrl(body.url)) return res.status(400).json({ error: "Paste a full link starting with https://" });
         item = { id, title, kind: "link", url: body.url };
+        if (/^[a-z0-9]{2,24}$/.test(body.partner || "")) item.partner = body.partner;
       } else {
         return res.status(400).json({ error: "Use pdf-start to upload a PDF" });
       }
@@ -143,7 +144,7 @@ module.exports = async (req, res) => {
       if ((await readCases(s)).length >= MAX_CASES) return res.status(400).json({ error: "Too many case studies" });
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       const name = String(body.name || "case-study.pdf").slice(0, 100);
-      await redis(s, ["SET", PENDING_KEY(id), JSON.stringify({ id, title, kind: "pdf", name, size, parts }), "EX", TTL]);
+      await redis(s, ["SET", PENDING_KEY(id), JSON.stringify(Object.assign({ id, title, kind: "pdf", name, size, parts }, /^[a-z0-9]{2,24}$/.test(body.partner || "") ? { partner: body.partner } : {})), "EX", TTL]);
       return res.status(200).json({ id });
     }
     if (op === "pdf-part" || op === "pdf-done") {

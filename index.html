@@ -132,7 +132,7 @@ input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{o
 /* ---------- page header ---------- */
 .phead{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:6px 0 4px}
 @media (max-width:760px){.phead{grid-template-columns:1fr}}
-.phead .left{display:flex;flex-direction:column;gap:16px}
+.phead .left{display:flex;flex-direction:column;gap:16px;min-width:0}
 .phead .idrow{display:flex;align-items:center;gap:18px}
 .eyebrow{font-size:12.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .phead h1{font-size:clamp(34px,5vw,56px)}
@@ -204,6 +204,38 @@ svg.mind .model rect.box{stroke:rgba(255,209,194,.5)}
 .s0 .dbar i.on{background:var(--taupe)} .s1 .dbar i.on,.s2 .dbar i.on{background:var(--rose-2)} .s3 .dbar i.on{background:var(--accent)}
 .s1 .dlab,.s2 .dlab{color:var(--rose-1)} .s3 .dlab{color:var(--accent)}
 .deal{display:flex;flex-direction:column;gap:16px}
+kbd{font:inherit;font-size:11.5px;padding:2px 7px;border-radius:6px;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line-2);background:rgba(255,236,226,.04)}
+.herosearch{display:flex;align-items:center;gap:12px;width:min(560px,100%);max-width:100%;min-width:0;margin-top:4px;padding:14px 16px;border:0;border-radius:16px;background:rgba(255,236,226,.05);box-shadow:inset 0 0 0 1px var(--line-3),0 18px 40px rgba(0,0,0,.35);color:var(--muted);font:inherit;font-size:15px;text-align:left;cursor:text;transition:box-shadow .25s,background .25s}
+.herosearch:hover{background:rgba(255,236,226,.08);box-shadow:inset 0 0 0 1px var(--accent),0 18px 40px rgba(0,0,0,.35)}
+.herosearch span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.herosearch .i{width:17px;height:17px;color:var(--accent)}
+.navsearch{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:10px 12px;border:0;border-radius:12px;background:rgba(255,236,226,.04);box-shadow:inset 0 0 0 1px var(--line-2);color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer;position:relative;z-index:1}
+.navsearch:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-3)}
+.navsearch span{flex:1;text-align:left}
+.navsearch .i{width:15px;height:15px}
+#spot{position:fixed;inset:0;z-index:200;display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px;background:rgba(8,6,5,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#spot[hidden]{display:none}
+.spotbox{width:min(680px,100%);max-height:78vh;display:flex;flex-direction:column;border-radius:20px;background:#16110f;box-shadow:inset 0 0 0 1px var(--line-3),0 40px 90px rgba(0,0,0,.6);overflow:hidden}
+.spotin{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line-2)}
+.spotin .i{width:18px;height:18px;color:var(--accent);flex:none}
+.spotin input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;outline:none}
+.spotin input::-webkit-search-cancel-button{display:none}
+#spotlist{overflow:auto;padding:8px}
+.spoth{display:flex;align-items:center;gap:10px;padding:12px 10px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.spotr{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;cursor:pointer}
+.spotr.on,.spotr:hover{background:rgba(255,209,194,.1)}
+.spotr.on{box-shadow:inset 0 0 0 1px rgba(255,209,194,.35)}
+.spotr .tile{flex:none}
+.spotnone{padding:18px 12px;margin:0}
+.ntext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ntext b{font-weight:500;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.spotr .ntext b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nrows{display:flex;flex-direction:column;gap:8px}
+.nrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line-2);color:inherit;text-decoration:none;transition:box-shadow .25s,transform .25s var(--ease)}
+a.nrow:hover{box-shadow:inset 0 0 0 1px var(--line-3);transform:translateX(3px)}
+.nrow>.i{width:14px;height:14px;color:var(--faint);flex:none}
+#newsbox{display:flex;flex-direction:column;gap:12px}
+@media (hover:none),(max-width:760px){.herosearch kbd,.navsearch kbd{display:none}.navsearch{width:auto;margin:0;flex:none}#spot{padding-top:5vh}}
 #deckbox{display:flex;flex-direction:column;gap:14px}
 .deckv{position:relative;width:100%;border-radius:18px;overflow:hidden;background:#0a0807;box-shadow:inset 0 0 0 1px var(--line-2),0 30px 60px rgba(0,0,0,.45)}
 .deckv iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff;z-index:1}
@@ -283,7 +315,9 @@ svg.mind .model rect.box{stroke:rgba(255,209,194,.5)}
 .pdfv iframe:not([src]){visibility:hidden}
 .pdfload{position:absolute;inset:0;display:grid;place-items:center;margin:0;z-index:2;font-size:14px;color:var(--muted)}
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
-.cform{display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1.6fr) auto;gap:8px;align-items:center;padding:12px;border-radius:16px;background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.cform select{min-width:0;border:0;border-radius:10px;padding:10px 12px;background:#0a0807;color:var(--ink);font:inherit;font-size:13.5px;box-shadow:inset 0 0 0 1px var(--line-2)}
+.cform select option{background:#16110f;color:#f4dbd1}
+.cform{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) auto minmax(0,1.4fr) auto;gap:8px;align-items:center;padding:12px;border-radius:16px;background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line-2)}
 .cform input[name=title],.cform input[name=url]{min-width:0;border:0;border-radius:10px;padding:10px 12px;background:#0a0807;color:var(--ink);font:inherit;font-size:13.5px;box-shadow:inset 0 0 0 1px var(--line-2)}
 .cform input:focus{outline:none;box-shadow:inset 0 0 0 1px var(--accent)}
 .cfile{position:relative;display:flex;align-items:center;min-width:0;padding:10px 12px;border-radius:10px;background:#0a0807;box-shadow:inset 0 0 0 1px var(--line-2);font-size:13.5px;color:var(--muted);cursor:pointer}
@@ -914,7 +948,7 @@ var COMPETITORS={
     var link=function(id,label,mono,st){
       return '<a class="nav" href="#'+id+'"'+(id===cur?' aria-current="page"':'')+'>'+mono+'<span>'+esc(label)+'</span>'+(st?'<span class="sd st-'+st+'"></span>':'')+'</a>'};
     var t=function(n){return '<span class="mono t">'+ic(n)+'</span>'};
-    $("nav").innerHTML='<span class="ind" id="ind"></span>'+
+    $("nav").innerHTML='<span class="ind" id="ind"></span>'+'<button class="navsearch" type="button" data-spot="1">'+ic("search")+'<span>Search</span><kbd>/</kbd></button>'+
       '<div class="navgroup"><h4>Start</h4>'+link("overview","Overview",t("map"))+link("demos","Demos",t("phone"))+link("cases","Case studies",t("book"))+link("brands","Brands",t("bag"))+link("decks","Decks",t("monitor"))+'</div>'+
       '<div class="navgroup"><h4>Partners</h4>'+PARTNERS.filter(function(p){return p.kind!=="agency"}).map(function(p){return link(p.id,p.name,''+badge(p)+'',p.status)}).join("")+'</div>'+
       '<div class="navgroup"><h4>Agencies</h4>'+PARTNERS.filter(function(p){return p.kind==="agency"}).map(function(p){return link(p.id,p.name,''+badge(p)+'',p.status)}).join("")+'</div>'+
@@ -997,10 +1031,11 @@ var COMPETITORS={
   function wcol(icon,title,items,cls){return '<div class="panel lift"><div class="row"><span class="tile '+cls+'">'+ic(icon)+'</span><h3>'+title+'</h3></div><ul class="mini '+cls+'">'+items.map(function(x){return '<li>'+ic(x[0])+'<span>'+esc(x[1])+'</span></li>'}).join("")+'</ul></div>'}
   function overview(){
     var built=PARTNERS.filter(function(p){return p.status==="built"}).length, draft=PARTNERS.filter(function(p){return p.status==="draft"}).length;
-    var h='<header class="phead anim"><div class="left"><span class="eyebrow">Flicks partner playbook</span><h1 class="rose">Where Flicks plugs in</h1><p class="lede">Partners, pricing models and live demos in one place.</p></div>'+
+    var h='<header class="phead anim"><div class="left"><span class="eyebrow">Flicks partner playbook</span><h1 class="rose">Where Flicks plugs in</h1><p class="lede">Partners, pricing models and live demos in one place.</p><button class="herosearch" type="button" data-spot="1">'+ic("search")+'<span>Search a partner, demo, deck or case study</span><kbd>/</kbd></button></div>'+
       '<div class="stats">'+[[PARTNERS.length,"Partners"],[built,"Pricing built"],[PARTNERS.reduce(function(n,p){return n+liveCount(p)},0),"Brands live"],[demoCount(),"Live demos"]].map(function(x){return '<div class="stat"><b class="num rose" data-count="'+x[0]+'">'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div></header>';
     h+=card("01",["Map","Demand in, Flicks out"],'<div class="mapwrap">'+mindmap()+'</div><div class="chips small">'+chip("built")+chip("draft")+chip("explore")+'<span class="duo">Dashed line<b>also Model C</b></span><span class="duo">Left<b>agencies bring brands</b></span><span class="small">Hover a partner to trace it. Click to open.</span></div>');
-    h+=card("02",["Partners","Pick one"],'<div class="pcards">'+PARTNERS.map(function(p,i){
+    h+=card("02",["News","What is new with partners"],newsOverview());
+    h+=card("03",["Partners","Pick one"],'<div class="pcards">'+PARTNERS.map(function(p,i){
       var n=(p.demos||[]).length;
       return '<a class="pcard anim" style="--d:'+(250+i*50)+'ms" href="#'+p.id+'"><div class="top">'+badge(p)+'<div><div class="nm">'+esc(p.name)+'</div><div class="gp">'+esc(p.group)+'</div></div><span class="go">'+ic("arrow")+'</span></div>'+
         dealMini(p)+'<div class="chips">'+chip(p.status)+p.models.map(function(m){return '<span class="mpill">'+m+'</span>'}).join("")+'<span class="mpill">'+ic("phone")+n+'</span><span class="mpill">'+ic("bag")+brandsOf(p).length+(liveCount(p)?' · '+liveCount(p)+' live':'')+'</span></div></a>'}).join("")+'</div>');
@@ -1100,6 +1135,7 @@ var COMPETITORS={
       '<div id="cview">'+caseViewer(cur)+'</div></section>';
     h+='<section class="card anim"'+D()+'><div class="colhead"><span class="duo">Add<b>Case study</b></span></div>'+
       '<form class="cform" id="cform" novalidate><input name="title" maxlength="80" placeholder="Name, e.g. BigBasket Diwali Flicks" aria-label="Case study name">'+
+      '<select name="partner" aria-label="Partner this case study is about"><option value="">Partner (optional)</option>'+PARTNERS.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join("")+'</select>'+
       '<div class="seg" role="group" aria-label="Type"><button type="button" data-ckind="pdf" aria-pressed="'+(caseState.kind==="pdf")+'">'+ic("book")+'PDF</button><button type="button" data-ckind="link" aria-pressed="'+(caseState.kind==="link")+'">'+ic("link")+'Link</button></div>'+
       (caseState.kind==="pdf"?'<label class="cfile"><input type="file" name="file" accept="application/pdf,.pdf"><span id="cfname">'+ic("plus")+'Choose a PDF (up to 20 MB)</span></label>':'<input name="url" type="url" placeholder="https://… (a PDF link or any page)" aria-label="Link">')+
       '<button class="btn sm primary" type="submit">'+ic("plus")+'Add</button><p class="err" id="cerr"></p></form>'+
@@ -1141,8 +1177,8 @@ var COMPETITORS={
     var done=function(list){ if(list) SHARED_CASES=list; caseState.i=0; drawCases(); toast("Added "+title+(SHARED?" for everyone":"")); };
     if(caseState.kind==="link"){
       var u=f.url.value.trim(); if(!/^https?:\/\/[^\s.]+\.[^\s]+$/.test(u)) return fail("Paste a full link starting with https://");
-      if(!SHARED){var a=localCases(); a.unshift({id:"l"+Date.now().toString(36),title:title,kind:"link",url:u}); try{localStorage.setItem(LOCAL_CASES_KEY,JSON.stringify(a))}catch(e){} return done();}
-      btn.disabled=true; api("POST",{op:"case-add",title:title,kind:"link",url:u}).then(function(r){done(r.cases)},fail); return;
+      if(!SHARED){var a=localCases(); a.unshift({id:"l"+Date.now().toString(36),title:title,kind:"link",url:u,partner:f.partner.value||undefined}); try{localStorage.setItem(LOCAL_CASES_KEY,JSON.stringify(a))}catch(e){} return done();}
+      btn.disabled=true; api("POST",{op:"case-add",title:title,kind:"link",url:u,partner:f.partner.value}).then(function(r){done(r.cases)},fail); return;
     }
     var file=f.file&&f.file.files[0];
     if(!SHARED) return fail("PDF upload needs shared storage connected (see README). Add it as a link for now.");
@@ -1154,7 +1190,7 @@ var COMPETITORS={
     var sendPart=function(id,n,tries){return b64(file.slice(n*PDF_PART,Math.min(file.size,(n+1)*PDF_PART))).then(function(d){return api("POST",{op:"pdf-part",id:id,n:n,data:d},60000)}).catch(function(m){if(tries>0) return sendPart(id,n,tries-1); throw m;})};
     file.slice(0,5).text().then(function(head){
       if(head!=="%PDF-") throw "That file isn't a PDF.";
-      return api("POST",{op:"pdf-start",title:title,name:file.name,size:file.size,parts:parts});
+      return api("POST",{op:"pdf-start",title:title,name:file.name,size:file.size,parts:parts,partner:f.partner.value});
     }).then(function(r){
       var id=r.id, n=0;
       var next=function(){ if(n>=parts) return api("POST",{op:"pdf-done",id:id},20000);
@@ -1390,6 +1426,7 @@ var COMPETITORS={
 
     h+='<section class="card anim deal"'+D()+'><div class="colhead"><span class="duo">Deal<b>Stage</b></span><span class="small">Tap a step to update it</span></div><div id="dealbox">'+dealFull(p)+'</div></section>';
     h+='<section class="card anim" id="brandsec"'+D()+'><div id="brandbox">'+brandBox(p)+'</div></section>';
+    h+=card(S(),["News","Latest news"],newsCard(p),"news");
     h+=card(S(),["Today","What they run now"],'<div class="facts">'+p.today.map(function(f,i){return '<div class="fact">'+delBtn(p,"today",i)+'<span class="tile sm">'+ic(f.i)+'</span>'+E(p,"today."+i+".t",f.t)+'</div>'}).join("")+'</div>'+addBtn(p,"today","Add fact")+
       (p.retailersIN?'<div class="grid2"><div class="panel"><div class="row"><span class="tile sm c">'+ic("store")+'</span><h3>Retailers in India</h3></div><div class="chips">'+p.retailersIN.map(function(r){return '<span class="mpill">'+esc(r)+'</span>'}).join("")+'</div></div><div class="panel"><div class="row"><span class="tile sm c">'+ic("globe")+'</span><h3>Outside India</h3></div><div class="chips">'+p.retailersINTL.map(function(r){return '<span class="mpill">'+esc(r)+'</span>'}).join("")+'</div></div></div>':'')+
       (p.lists?'<div class="grid2">'+p.lists.map(function(l){return '<div class="panel"><div class="row"><span class="tile sm c">'+ic(l.i)+'</span><h3>'+esc(l.t)+'</h3></div><div class="chips">'+l.items.map(function(r){return '<span class="mpill">'+esc(r)+'</span>'}).join("")+'</div></div>'}).join("")+'</div>':''));
@@ -1520,6 +1557,7 @@ var COMPETITORS={
     if(id==="cases"&&!p) wireCases();
     if(p){ if(p.calc==="B") wireB(p.id); if(p.calc==="D") wireD(p.id); if(p.calc==="F") wireF(p.id); if(p.calc!=="F"&&p.models.indexOf("C")>=0) wireC(p.id); wirePm(); if(p.id==="osmos") wireOsmos(); wireDemo(); fitDeck(); var dfr=$("deckframe"); if(dfr) dfr.addEventListener("load",function(){var l=document.querySelector("#deckv .loader"); if(l) l.style.opacity="0";}); }
     wireMind();
+    var prs=[].slice.call(document.querySelectorAll("#view section.card .step")).filter(function(e){return /Pricing/.test(e.textContent)})[0]; if(prs) prs.closest("section").id="pricing";
     if(jump){var el=$(jump); jump=null; if(el) setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"})},300);} else window.scrollTo(0,0);
   }
   function rerender(){var y=window.scrollY; route(); window.scrollTo(0,y);}
@@ -1604,6 +1642,110 @@ var COMPETITORS={
     var r=new FileReader(); r.onload=function(){var p=byId(pickFor); p.logo=r.result; p._logoOk=true; persist(p.id,"logo"); rerender(); toast("Logo updated");}; r.readAsDataURL(f);
   });
   $("view").addEventListener("click",function(e){var t=e.target.closest("[data-logo]"); if(t){pickFor=t.dataset.logo; picker.click();}});
+  /* ---------- daily news (news.json, written by a scheduled check) ---------- */
+  var NEWS={updated:null,news:{},facts:{},log:[]};
+  function loadNews(cb){
+    var done=false, fin=function(){ if(done) return; done=true; cb(); }; setTimeout(fin,4000);
+    fetch("news.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(j&&typeof j==="object"){ NEWS={updated:j.updated||null,news:j.news||{},facts:j.facts||{},log:Array.isArray(j.log)?j.log:[]};
+        PARTNERS.forEach(function(p){var f=NEWS.facts[p.id]; if(Array.isArray(f)&&f.length){ p.today=f.filter(function(x){return x&&x.t}).slice(0,8).map(function(x){return {i:document.getElementById("i-"+x.i)?x.i:"spark",t:String(x.t),u:x.u}}); }}); }
+      fin(); },fin);
+  }
+  var newsOf=function(p){var a=NEWS.news[p.id]; return Array.isArray(a)?a.filter(function(n){return n&&n.t&&/^https?:\/\//.test(n.u||"")}):[]};
+  var niceDate=function(d){var m=/^(\d{4})-(\d\d)(?:-(\d\d))?$/.exec(d||""); return m?(m[3]?(+m[3])+" ":"")+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]+" "+m[1]:""};
+  function newsRows(items,withPartner){return '<div class="nrows">'+items.map(function(n){return '<a class="nrow" href="'+esc(n.u)+'" target="_blank" rel="noopener">'+(withPartner?badge(n.p):'')+'<span class="ntext"><b>'+(withPartner&&n.t.toLowerCase().indexOf(n.p.name.toLowerCase().split(" ")[0])<0?esc(n.p.name)+': ':'')+esc(n.t)+'</b><span class="small">'+esc(niceDate(n.d))+(n.s?' · '+esc(n.s):'')+'</span></span>'+ic("external")+'</a>'}).join("")+'</div>'}
+  function newsCard(p){var it=newsOf(p);
+    return '<div id="newsbox">'+(it.length?newsRows(it,false):'<p class="small bnone">No news logged yet.</p>')+'<p class="small">'+ic("calendar")+' Checked every morning'+(NEWS.updated?'. Last check: '+esc(niceDate(NEWS.updated)):'')+'. Pricing is never changed by this check.</p></div>';}
+  function newsOverview(){
+    var all=[]; PARTNERS.forEach(function(p){newsOf(p).forEach(function(n){all.push({p:p,t:n.t,d:n.d,s:n.s,u:n.u})})}); all.sort(function(a,b){return String(b.d).localeCompare(String(a.d))});
+    var log=NEWS.log.slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))}).slice(0,30);
+    return (all.length?newsRows(all.slice(0,6),true):'<p class="small bnone">The daily check has not logged any news yet.</p>')+
+      '<p class="small">'+ic("calendar")+' Every partner is checked each morning'+(NEWS.updated?'. Last check: '+esc(niceDate(NEWS.updated)):'')+'.</p>'+
+      (log.length?'<details class="xp"><summary>'+ic("book")+'Change log: facts updated by the daily check ('+log.length+')<span class="chev">'+ic("chev")+'</span></summary><div class="xpbody"><div class="nrows">'+log.map(function(l){var p=byId(l.p)||{name:l.p};return '<div class="nrow"><span class="ntext"><b>'+esc(p.name)+': '+esc(l.to||"")+'</b><span class="small">'+esc(niceDate(l.d))+(l.from?' · was: '+esc(l.from):'')+(l.u?' · <a href="'+esc(l.u)+'" target="_blank" rel="noopener">source</a>':'')+'</span></span></div>'}).join("")+'</div></div></details>':'');
+  }
+
+  /* ---------- search ---------- */
+  var AKA={jiohotstar:"jiostar hotstar geohotstar jiocinema",sonyliv:"sony",zee5:"z5 zee",hungama:"hungamatv",kuku:"kukufm kukutv cuckoo",pocketfm:"pocket",dashverse:"dashreels shortfree",firstclub:"first",nykaa:"nykaafashion",osmos:"bigbasket onlinesales",noon:"",wpp:"wppmedia groupm"};
+  var sq=function(t){return String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,"")};
+  var TYPEW={deck:"deck",decks:"deck",demo:"demo",demos:"demo",prototype:"demo",prototypes:"demo",poc:"demo","case":"case",cases:"case",study:"case",studies:"case",pdf:"case",price:"pricing",pricing:"pricing",cpm:"pricing",calculator:"pricing",brand:"brand",brands:"brand",news:"news"};
+  var TYPEI={partner:"arrow",demo:"play",deck:"monitor","case":"book",brand:"bag",pricing:"coins",news:"calendar",page:"map"};
+  function caseFor(c,p){return c.partner===p.id||sq(c.title).indexOf(sq(p.name))>=0||(AKA[p.id]||"").split(" ").some(function(a){return a.length>3&&sq(c.title).indexOf(a)>=0})}
+  function assetsOf(p){
+    var out=[{type:"partner",label:"Open "+p.name,sub:p.group,to:"#"+p.id}];
+    (p.demos||[]).forEach(function(x,i){out.push({type:"demo",label:x.label,sub:"Demo · "+host(x.url),to:"#"+p.id,jump:"demos",demo:[p.id,i],ext:x.url})});
+    if(p.deck) out.push({type:"deck",label:p.name+" deck",sub:"Deck · "+host(p.deck),to:"#"+p.id,jump:"deck",ext:p.deck});
+    allCases().forEach(function(c,i){ if(caseFor(c,p)) out.push({type:"case",label:c.title,sub:"Case study · "+(c.kind==="pdf"?"PDF":host(c.url)),to:"#cases",cas:i}); });
+    out.push({type:"pricing",label:p.name+" pricing",sub:"Pricing and calculator",to:"#"+p.id,jump:"pricing"});
+    brandsOf(p).forEach(function(b){out.push({type:"brand",label:b.name,sub:"Brand · "+BSTAGES[b.stage],to:"#"+p.id,jump:"brandsec"})});
+    newsOf(p).slice(0,3).forEach(function(n){out.push({type:"news",label:n.t,sub:"News · "+niceDate(n.d),ext:n.u,to:null})});
+    return out;
+  }
+  var PAGES=[["overview","Overview"],["demos","All demos"],["decks","All decks"],["cases","All case studies"],["brands","All brands"],["competitors","Competitors"],["rollout","Pilot plan"]];
+  function spotResults(q){
+    var toks=String(q||"").toLowerCase().split(/\s+/).map(sq).filter(Boolean), groups=[];
+    if(!toks.length){
+      groups.push({h:"Partners",rows:PARTNERS.map(function(p){return {type:"partner",p:p,label:p.name,sub:p.group,to:"#"+p.id}})});
+      groups.push({h:"Pages",rows:PAGES.map(function(x){return {type:"page",label:x[1],sub:"",to:"#"+x[0]}})});
+      return groups;
+    }
+    var types={}, rest=[], hits=[];
+    toks.forEach(function(t){ if(TYPEW[t]) types[TYPEW[t]]=1; else rest.push(t); });
+    var whole=rest.join("");
+    PARTNERS.forEach(function(p){var hay=sq(p.name)+"|"+(AKA[p.id]||"").replace(/ /g,"|");
+      var used=rest.filter(function(t){return t.length>=2&&hay.indexOf(t)>=0});
+      if(used.length&&(used.length===rest.length||hay.indexOf(whole)>=0)) hits.push({p:p,left:rest.filter(function(t){return used.indexOf(t)<0})});
+      else if(whole.length>=3&&hay.indexOf(whole)>=0) hits.push({p:p,left:[]});
+    });
+    var hasType=Object.keys(types).length>0;
+    hits.slice(0,4).forEach(function(h){var rows=assetsOf(h.p).filter(function(r){return (!hasType||types[r.type])});
+      if(hasType&&!rows.length) rows=[{type:"partner",label:"Open "+h.p.name,sub:"Nothing of that kind added yet",to:"#"+h.p.id}];
+      groups.push({h:h.p.name,p:h.p,rows:rows});});
+    if(!hits.length){ // match assets by their own names
+      var rows=[]; PARTNERS.forEach(function(p){assetsOf(p).forEach(function(r){ if(r.type==="partner"||r.type==="pricing") return; if(hasType&&!types[r.type]) return; var hay=sq(r.label+" "+r.sub); if(rest.every(function(t){return hay.indexOf(t)>=0})){ r.sub=p.name+" · "+r.sub; rows.push(r);} })});
+      allCases().forEach(function(c,i){ if(hasType&&!types["case"]) return; var hay=sq(c.title); if(rest.length&&rest.every(function(t){return hay.indexOf(t)>=0})&&!rows.some(function(r){return r.cas===i})) rows.push({type:"case",label:c.title,sub:"Case study",to:"#cases",cas:i}); });
+      PAGES.forEach(function(x){ if(!hasType&&rest.every(function(t){return sq(x[1]).indexOf(t)>=0})) rows.push({type:"page",label:x[1],sub:"Page",to:"#"+x[0]}); });
+      if(rows.length) groups.push({h:hasType&&!rest.length?"Everything of that kind":"Matches",rows:rows.slice(0,40)});
+    }
+    return groups;
+  }
+  var spotRows=[], spotSel=0;
+  function spotDraw(){
+    var q=$("spotq").value, groups=spotResults(q); spotRows=[]; var h="";
+    groups.forEach(function(g){ h+='<div class="spoth">'+(g.p?badge(g.p):'')+'<span>'+esc(g.h)+'</span></div>';
+      g.rows.forEach(function(r){var i=spotRows.length; spotRows.push(r);
+        h+='<div class="spotr" data-si="'+i+'" role="option"><span class="tile sm">'+(r.type==="partner"&&r.p?'':ic(TYPEI[r.type]||"arrow"))+(r.type==="partner"&&r.p?badge(r.p):'')+'</span><span class="ntext"><b>'+esc(r.label)+'</b>'+(r.sub?'<span class="small">'+esc(r.sub)+'</span>':'')+'</span>'+(r.ext?'<a class="iconbtn" href="'+esc(r.ext)+'" target="_blank" rel="noopener" title="Open in a new tab" aria-label="Open '+esc(r.label)+' in a new tab">'+ic("external")+'</a>':'')+'</div>';});});
+    if(!spotRows.length) h='<p class="small spotnone">Nothing found for "'+esc(q)+'". Try a partner name, or words like deck, demo, case study.</p>';
+    $("spotlist").innerHTML=h; spotSel=0; spotMark();
+  }
+  function spotMark(){var rs=document.querySelectorAll("#spotlist .spotr"); rs.forEach(function(r,i){r.classList.toggle("on",i===spotSel)}); if(rs[spotSel]) rs[spotSel].scrollIntoView({block:"nearest"});}
+  function spotOpen(){var s=$("spot"); s.hidden=false; $("spotq").value=""; spotDraw(); setTimeout(function(){$("spotq").focus()},30);}
+  function spotClose(){$("spot").hidden=true;}
+  function spotGo(r){ if(!r) return; spotClose();
+    if(!r.to){ if(r.ext) window.open(r.ext,"_blank","noopener"); return; }
+    if(r.demo){ demoState[r.demo[0]]=demoState[r.demo[0]]||{i:0,dev:"phone"}; demoState[r.demo[0]].i=r.demo[1]; }
+    if(r.cas!=null) caseState.i=r.cas;
+    jump=r.jump||null; if(location.hash===r.to) route(); else location.hash=r.to;
+  }
+  (function(){
+    var el=document.createElement("div"); el.id="spot"; el.hidden=true;
+    el.innerHTML='<div class="spotbox" role="dialog" aria-label="Search the playbook"><div class="spotin">'+ic("search")+'<input id="spotq" type="search" autocomplete="off" spellcheck="false" placeholder="Search a partner, demo, deck, case study or brand" aria-label="Search"><kbd>Esc</kbd></div><div id="spotlist" role="listbox"></div></div>';
+    document.body.appendChild(el);
+    el.addEventListener("mousedown",function(e){ if(e.target===el) spotClose(); });
+    $("spotq").addEventListener("input",spotDraw);
+    $("spotlist").addEventListener("click",function(e){ if(e.target.closest("a.iconbtn")) return; var r=e.target.closest(".spotr"); if(r) spotGo(spotRows[+r.dataset.si]); });
+    document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-spot]"); if(b){ e.preventDefault(); spotOpen(); } });
+    document.addEventListener("keydown",function(e){
+      var open=!$("spot").hidden, typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||"")||(e.target&&e.target.isContentEditable);
+      if((e.key==="k"||e.key==="K")&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); open?spotClose():spotOpen(); return; }
+      if(!open&&e.key==="/"&&!typing&&!e.metaKey&&!e.ctrlKey){ e.preventDefault(); spotOpen(); return; }
+      if(!open) return;
+      if(e.key==="Escape"){ spotClose(); }
+      else if(e.key==="ArrowDown"){ e.preventDefault(); spotSel=Math.min(spotSel+1,spotRows.length-1); spotMark(); }
+      else if(e.key==="ArrowUp"){ e.preventDefault(); spotSel=Math.max(spotSel-1,0); spotMark(); }
+      else if(e.key==="Enter"){ e.preventDefault(); spotGo(spotRows[spotSel]); }
+    });
+  })();
+
   /* ---------- decks ---------- */
   var LOCAL_DECKS_KEY="flicks-playbook-decks", LAST_DECKS="{}", deckEdit=false, deckArmed=false, DECK_W=1440, DECK_H=810;
   function applyDecks(map){map=map||{}; PARTNERS.forEach(function(p){p.deck=typeof map[p.id]==="string"?map[p.id]:""});}
@@ -1762,7 +1904,7 @@ var COMPETITORS={
   window.addEventListener("hashchange",function(){setTimeout(syncShared,50)});
   window.addEventListener("focus",syncShared);
   setInterval(function(){ if(!document.hidden) syncShared(); },30000);
-  loadShared(function(){checkLogos(route)});
+  loadNews(function(){loadShared(function(){checkLogos(route)})});
 })();
 </script>
 </body>

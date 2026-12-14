@@ -27,3 +27,9 @@ Import this repo, set **Framework Preset: Other**, leave build and output settin
 3. Redeploy once. The demo section then says demos show for everyone.
 
 Without this, demos added on the page save only in that person's browser, and the page says so.
+
+## Search and daily news
+
+- Search: press `/` or Ctrl/Cmd+K, or use the search box on the overview. It finds partners (and nicknames such as "JioStar"), demos, decks, case studies, brands and pricing from what is already loaded.
+- Case studies can be tagged with a partner when they are added, so they show up under that partner in search.
+- `news.json` holds the latest news per partner and any fact updates with a change log. A scheduled run refreshes it each morning; `node tools/check-news.js` validates it. See `CLAUDE.md` for the rules.
