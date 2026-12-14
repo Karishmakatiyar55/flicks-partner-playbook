@@ -1714,7 +1714,8 @@ var COMPETITORS={
     groups.forEach(function(g){ h+='<div class="spoth">'+(g.p?badge(g.p):'')+'<span>'+esc(g.h)+'</span></div>';
       g.rows.forEach(function(r){var i=spotRows.length; spotRows.push(r);
         h+='<div class="spotr" data-si="'+i+'" role="option"><span class="tile sm">'+(r.type==="partner"&&r.p?'':ic(TYPEI[r.type]||"arrow"))+(r.type==="partner"&&r.p?badge(r.p):'')+'</span><span class="ntext"><b>'+esc(r.label)+'</b>'+(r.sub?'<span class="small">'+esc(r.sub)+'</span>':'')+'</span>'+(r.ext?'<a class="iconbtn" href="'+esc(r.ext)+'" target="_blank" rel="noopener" title="Open in a new tab" aria-label="Open '+esc(r.label)+' in a new tab">'+ic("external")+'</a>':'')+'</div>';});});
-    if(!spotRows.length) h='<p class="small spotnone">Nothing found for "'+esc(q)+'". Try a partner name, or words like deck, demo, case study.</p>';
+    if(!spotRows.length){ var tw=String(q).toLowerCase().split(/\s+/).map(sq).filter(Boolean), onlyType=tw.length&&tw.every(function(t){return TYPEW[t]});
+      h='<p class="small spotnone">'+(onlyType?'None added yet.':'Nothing found for "'+esc(q)+'". Try a partner name, or words like deck, demo, case study.')+'</p>'; }
     $("spotlist").innerHTML=h; spotSel=0; spotMark();
   }
   function spotMark(){var rs=document.querySelectorAll("#spotlist .spotr"); rs.forEach(function(r,i){r.classList.toggle("on",i===spotSel)}); if(rs[spotSel]) rs[spotSel].scrollIntoView({block:"nearest"});}
