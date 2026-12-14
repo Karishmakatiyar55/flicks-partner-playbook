@@ -1702,7 +1702,7 @@ var COMPETITORS={
       groups.push({h:h.p.name,p:h.p,rows:rows});});
     if(!hits.length){ // match assets by their own names
       var rows=[]; PARTNERS.forEach(function(p){assetsOf(p).forEach(function(r){ if(r.type==="partner"||r.type==="pricing") return; if(hasType&&!types[r.type]) return; var hay=sq(r.label+" "+r.sub); if(rest.every(function(t){return hay.indexOf(t)>=0})){ r.sub=p.name+" · "+r.sub; rows.push(r);} })});
-      allCases().forEach(function(c,i){ if(hasType&&!types["case"]) return; var hay=sq(c.title); if(rest.length&&rest.every(function(t){return hay.indexOf(t)>=0})&&!rows.some(function(r){return r.cas===i})) rows.push({type:"case",label:c.title,sub:"Case study",to:"#cases",cas:i}); });
+      allCases().forEach(function(c,i){ if(hasType&&!types["case"]) return; var hay=sq(c.title); if((rest.length||hasType)&&rest.every(function(t){return hay.indexOf(t)>=0})&&!rows.some(function(r){return r.cas===i})) rows.push({type:"case",label:c.title,sub:"Case study",to:"#cases",cas:i}); });
       PAGES.forEach(function(x){ if(!hasType&&rest.every(function(t){return sq(x[1]).indexOf(t)>=0})) rows.push({type:"page",label:x[1],sub:"Page",to:"#"+x[0]}); });
       if(rows.length) groups.push({h:hasType&&!rest.length?"Everything of that kind":"Matches",rows:rows.slice(0,40)});
     }
