@@ -1,11 +1,14 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "news": {
     "jiohotstar": [
+      {"d": "2026-12-11", "t": "JioHotstar's first pay-per-view rental: Ramayana Part One streams from 17 December in seven languages", "s": "JioStar newsroom", "u": "https://www.jiostar.com/news/jiohotstar-and-prime-focus-studios-come-together-to-bring-indias-generational-cinematic-phenomenon-namit-malhotras-ramayana-to-every-indian-home-on-17th-december/"},
+      {"d": "2026-12-07", "t": "Bigg Boss South passes 100 crore watch hours; 75+ brands on board, connected TV is 40% of viewing", "s": "JioStar newsroom", "u": "https://www.jiostar.com/news/bigg-boss-south-crosses-100-crore-watch-time-hours-in-just-over-two-months-on-jiohotstar/"},
       {"d": "2026-12", "t": "JioStar signs 16 brands for Sri Lanka's tour of India, which starts 13 December", "s": "MediaNews4U", "u": "https://www.medianews4u.com/jiostar-onboards-16-brands-for-sri-lankas-tour-of-india-2026/"}
     ],
     "sonyliv": [
       {"d": "2026-12-09", "t": "Sony puts its Hindi entertainment channels and LIV Originals under Nachiket Pantvaidya", "s": "MediaNews4U", "u": "https://www.medianews4u.com/sony-pictures-networks-india-unifies-hsm-entertainment-business-under-nachiket-pantvaidya/"},
+      {"d": "2026-12-02", "t": "Avinash Kumar moves into brand partnerships as Ad Sales Manager for Sony LIV", "s": "Indian Television", "u": "https://indiantelevision.com/mam/avinash-kumar-takes-new-role-as-ad-sales-manager-at-sonyliv/"},
       {"d": "2026-12-02", "t": "Hansal Mehta's Scam 2010 will premiere on Sony LIV on 15 January 2027", "s": "MediaNews4U", "u": "https://www.medianews4u.com/sony-liv-announces-january-15-premiere-for-hansal-mehtas-scam-2010/"},
       {"d": "2026-11-06", "t": "More than 50 advertisers on Sony LIV for India's tour of New Zealand", "s": "MediaNews4U", "u": "https://www.medianews4u.com/sony-liv-attracts-over-50-advertisers-for-indias-tour-of-new-zealand-2026/"}
     ],
@@ -14,6 +17,7 @@
       {"d": "2026-12-09", "t": "ZEE5 launches on Sky in the UK, its first European pay-TV deal", "s": "MediaNews4U", "u": "https://www.medianews4u.com/zee-5-makes-european-pay-tv-debut-through-strategic-partnership-with-sky/"}
     ],
     "nykaa": [
+      {"d": "2026-12-05", "t": "Biplab Chakraborty joins Nykaa as SVP, Strategy and Corporate Development, from Hexaware", "s": "exchange4media", "u": "https://www.exchange4media.com/people-movement-news/biplab-chakraborty-joins-nykaa-as-svp-strategy-and-corporate-development-161001.html"},
       {"d": "2026-11", "t": "Nykaa profit up 206% in the July to September quarter, led by beauty and quick commerce", "s": "YourStory", "u": "https://yourstory.com/2026/11/nykaa-reports-pat-beauty-marketplace-q2-fy27-simply-nam"}
     ],
     "pocketfm": [
@@ -33,6 +37,9 @@
       {"d": "2026-12-08", "t": "FirstClub reported in talks to raise about $100 million led by Naver and Sofina", "s": "TechStory", "u": "https://techstory.in/firstclub-in-talks-to-raise-100-mn-from-naver-sofina-at-515-mn-valuation/"}
     ],
     "wpp": [
+      {"d": "2026-12-10", "t": "WPP presents its Elevate 28 plan in Mumbai; South Asia media chief calls 2027 the year it must pay off", "s": "MediaNews4U", "u": "https://www.medianews4u.com/2026-was-the-rebuild-2027-is-where-it-has-to-pay-off-wpp/"},
+      {"d": "2026-12-09", "t": "WPP Media South Asia CEO: 3.2 times the next rival, 40+ new clients this year, 20+ of them in commerce", "s": "exchange4media", "u": "https://www.exchange4media.com/advertising-news/we-are-32x-the-next-competitor-2027-to-be-more-exciting-prasanth-kumar-wpp-media-ceo-south-asia-161160.html"},
+      {"d": "2026-12-07", "t": "Rahul Madanan joins WPP Media as Vice President; he led marketing at Sabari FMCG", "s": "MediaNews4U", "u": "https://www.medianews4u.com/rahul-madanan-joins-wpp-media-as-vice-president/"},
       {"d": "2026-12", "t": "WPP Media lifts its India forecast: ad market to grow 11.1% in 2026 and 13.4% in 2027", "s": "afaqs!", "u": "https://www.afaqs.com/news/media/wpp-media-forecasts-indias-ad-market-to-grow-111-in-2026-134-in-2027-12873163"}
     ]
   },
